@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Use Inter as the default font */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple heart beat animation */
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .heart-beat {
+            animation: beat 1.5s infinite ease-in-out;
+        }
+
+        /* Style for the displayed image */
+        #display-area img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem; /* 8px */
+            margin-top: 0.5rem; /* 8px */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-200 via-purple-200 to-blue-200 min-h-screen flex items-center justify-center p-6">
+
+    <!-- Main Content Card -->
+    <div class="bg-white w-full max-w-md p-8 rounded-2xl shadow-2xl text-center">
+        
+        <!-- Heart Icon -->
+        <svg class="w-20 h-20 text-pink-500 mx-auto heart-beat" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+        </svg>
+
+        <!-- Greeting -->
+        <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 mt-6 mb-2">
+            ELLLLOOOOOOO ASHHHHH!!!!!
+        </h1>
+        <p class="text-lg text-gray-600 mb-6">
+            I know you're having a tough day, so I made this for you.
+        </p>
+
+        <!-- Interactive Display Area -->
+        <div class="bg-gray-100 p-6 rounded-lg mb-6 min-h-[150px] flex items-center justify-center transition-all duration-300 ease-in-out">
+            <div id="display-area" class="text-lg sm:text-xl font-medium text-gray-700 text-center">
+                Click a button...
+            </div>
+        </div>
+
+        <!-- Button Grid -->
+        <!-- Updated to stack on extra-small screens (grid-cols-1) and be 2 columns on small screens and up (sm:grid-cols-2) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Compliment Button -->
+            <button id="compliment-button" class="col-span-1 sm:col-span-2 bg-pink-500 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-transform transform hover:scale-105 hover:bg-pink-600 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:ring-opacity-75">
+                Tell me something nice
+            </button>
+            
+            <!-- Hug Button -->
+            <button id="hug-button" class="bg-purple-500 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-transform transform hover:scale-105 hover:bg-purple-600 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-opacity-75">
+                Virtual Hug 🤗
+            </button>
+
+            <!-- Pat Button -->
+            <button id="pat-button" class="bg-blue-500 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-transform transform hover:scale-105 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-75">
+                Head Pat 🤚
+            </button>
+
+            <!-- Pic Button -->
+            <button id="pic-button" class="col-span-1 sm:col-span-2 bg-green-500 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-transform transform hover:scale-105 hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-opacity-75">
+                CLICK MEEEE! 🐶
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Array of compliments
+        const compliments = [
+            "Your smile feels like home",
+            "I'm so proud of how strong you are",
+            "You make my heart feel calm and full at the same time",
+            "You care so deeply, its one of your superpowers",
+            "I'm so proud of how far you've come",
+            "Your laughter is my favorite sound",
+            "You love so gently and so boldly",
+            "I'm proud of the love you give to everyone around you",
+            "You make ordinary days feel special just by being in them",
+            "I'm so proud of your dreams and how hard you chase them",
+            "Youre beautiful in ways you dont even realize",
+            "You make life feel a little lighter, a little warmer",
+            "I'm proud of your patience, even when things are tough",
+            "You have a heart that deserves the whole universe",
+            "You make me want to be better, just by being you",
+            "I'm so proud of your kindness, it changes people",
+            "Youre my favorite thought in every quiet moment",
+            "I'm proud of you even in the small things no one sees",
+            "You love with such honesty, it moves me",
+            "I'm proud of you, today and always"
+        ];
+
+        // Messages
+        const hugMessage = "Sending a big, warm virtual hug your way! You've got this. 🤗";
+        const patMessage = "*pat pat* You're doing great and I'm here for you. 🤚";
+        const cutePics = [
+            { url: "cat1.png", alt: "A cute kitten" },
+            { url: "cat2.png", alt: "A happy puppy" },
+            { url: "cat3.png", alt: "A sweet bunny" },
+            { url: "cat4.png", alt: "A tiny hamster" }
+        ];
+
+        // Get elements
+        const complimentButton = document.getElementById('compliment-button');
+        const hugButton = document.getElementById('hug-button');
+        const patButton = document.getElementById('pat-button');
+        const picButton = document.getElementById('pic-button');
+        const displayArea = document.getElementById('display-area');
+        
+        let currentComplimentIndex = -1;
+        let currentPicIndex = -1;
+
+        // --- Event Listeners ---
+
+        // Compliment Button
+        complimentButton.addEventListener('click', () => {
+            let newIndex;
+            // Make sure the next compliment is different from the current one
+            do {
+                newIndex = Math.floor(Math.random() * compliments.length);
+            } while (compliments.length > 1 && newIndex === currentComplimentIndex);
+            
+            currentComplimentIndex = newIndex;
+            
+            // Set the new compliment
+            displayArea.innerHTML = `<p class="text-lg sm:text-xl font-medium text-gray-700">${compliments[currentComplimentIndex]}</p>`;
+        });
+
+        // Hug Button
+        hugButton.addEventListener('click', () => {
+            // Updated to show a Giphy GIF
+            displayArea.innerHTML = `
+                <div>
+                    <img 
+                        src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExeGtyOHB4bXl2Y24yNHN3MHVoa3M0Nmh3MGRkOXM0NnJiaTlwcGk2biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9d3LQ6TdV2Flo8ODTU/giphy.gif" 
+                        alt="Cute hug GIF" 
+                        class="max-w-full h-auto rounded-lg mx-auto w-48"
+                    >
+                    <p class="text-xl font-medium text-purple-700 mt-4">${hugMessage}</p>
+                </div>
+            `;
+        });
+
+        // Pat Button
+        patButton.addEventListener('click', () => {
+            displayArea.innerHTML = `
+                <div>
+                    <img 
+                        src="2c7c0851-37e3-481b-9edf-69e6344845e8.gif" 
+                        alt="Cute head pat GIF" 
+                        class="max-w-full h-auto rounded-lg mx-auto w-48"
+                    >
+                    <p class="text-xl font-medium text-blue-700 mt-4">${patMessage}</p>
+                </div>
+            `;
+        });
+
+        // Pic Button
+        picButton.addEventListener('click', () => {
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * cutePics.length);
+            } while (cutePics.length > 1 && newIndex === currentPicIndex);
+            
+            currentPicIndex = newIndex;
+            const pic = cutePics[currentPicIndex];
+            
+            displayArea.innerHTML = `
+                <img src="${pic.url}" alt="${pic.alt}" 
+                     class="max-w-full h-auto rounded-lg mx-auto"
+                     onerror="this.onerror=null; this.src='https://placehold.co/400x300/ccc/333?text=Image+Not+Found'; this.alt='Error loading image.';">
+            `;
+        });
+
+        // Set an initial compliment on load
+        displayArea.innerHTML = `<p class="text-lg sm:text-xl font-medium text-gray-700">${compliments[Math.floor(Math.random() * compliments.length)]}</p>`;
+
+    </script>
+</body>
+</html>
